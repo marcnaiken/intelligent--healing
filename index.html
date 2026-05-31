@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Intelligent Healing | Janice Naiken, Naturopath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FFFFFF;
+            color: #1D1D1F;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Apple-style container */
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography - Apple style */
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.003em;
+            color: #1D1D1F;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.002em;
+            color: #1D1D1F;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #1D1D1F;
+            margin-bottom: 16px;
+        }
+
+        .gold-text {
+            color: #D4AF37;
+        }
+
+        .purple-text {
+            color: #4B0082;
+        }
+
+        .lead {
+            font-size: 24px;
+            line-height: 1.3;
+            color: #1D1D1F;
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .subhead {
+            font-size: 20px;
+            color: #6E6E73;
+            margin-bottom: 32px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #4B0082;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #2A0040;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: #4B0082;
+            padding: 14px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            border: 1px solid #D4AF37;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: #4B0082;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-light {
+            background-color: #FFFFFF;
+        }
+
+        .section-warm {
+            background-color: #FAF8F5;
+        }
+
+        .section-purple {
+            background-color: #4B0082;
+            color: white;
+        }
+
+        .section-purple h2,
+        .section-purple h3 {
+            color: white;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #E5E5E5;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -12px rgba(75, 0, 130, 0.15);
+        }
+
+        .price-gold {
+            font-size: 36px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        .price-purple {
+            font-size: 36px;
+            font-weight: 700;
+            color: #4B0082;
+            margin-bottom: 12px;
+        }
+
+        /* Two column layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        /* Image placeholders */
+        .image-placeholder {
+            background: linear-gradient(135deg, #E8E5DF 0%, #D4CFC5 100%);
+            border-radius: 28px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6E6E73;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: "🌿";
+            font-size: 80px;
+            opacity: 0.5;
+            position: absolute;
+        }
+
+        .small-image {
+            background: linear-gradient(135deg, #E8E5DF 0%, #D4CFC5 100%);
+            border-radius: 18px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .small-image::before {
+            content: "🌱";
+            font-size: 48px;
+            opacity: 0.5;
+            position: absolute;
+        }
+
+        /* Gradient divider */
+        .gradient-divider {
+            height: 4px;
+            background: linear-gradient(90deg, #4B0082 0%, #D4AF37 70%);
+            width: 100%;
+            margin: 40px 0;
+            opacity: 0.4;
+        }
+
+        /* Quote */
+        .gold-quote {
+            font-size: 28px;
+            line-height: 1.3;
+            font-style: italic;
+            color: #D4AF37;
+            font-family: 'Playfair Display', serif;
+            margin: 32px 0;
+            border-left: 3px solid #D4AF37;
+            padding-left: 24px;
+        }
+
+        /* Result display */
+        .result-display {
+            text-align: center;
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+        }
+
+        .big-number {
+            font-size: 64px;
+            font-weight: 700;
+            color: #4B0082;
+            line-height: 1;
+        }
+
+        .strike {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 32px;
+        }
+
+        /* Testimonial */
+        .testimonial-card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+        }
+
+        .quote-mark {
+            font-size: 48px;
+            color: #D4AF37;
+            font-family: Georgia, serif;
+            line-height: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1D1D1F;
+            color: white;
+            padding: 60px 0 40px;
+            margin-top: 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .social-icons a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #D4AF37;
+        }
+
+        /* Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 0;
+            border-bottom: 1px solid #E5E5E5;
+            z-index: 1000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+            h2 {
+                font-size: 32px;
+            }
+            .lead {
+                font-size: 20px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn-primary, .btn-secondary {
+                text-align: center;
+            }
+        }
+
+        /* Lists */
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+        .check-list li {
+            padding-left: 28px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        .check-list li::before {
+            content: "✓";
+            color: #D4AF37;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .purple-check li::before {
+            color: #4B0082;
+        }
+    </style>
+</head>
+<body>
+
+<header class="sticky-header">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div style="font-weight: 600; font-size: 20px;">
+            <span style="color: #4B0082;">Intelligent</span> <span style="color: #D4AF37;">Healing</span>
+        </div>
+        <div style="font-size: 14px;">
+            <span style="color: #6E6E73;">Janice Naiken, ND | UK's Leading Holistic Health Adviser</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Section 1: Hero -->
+    <section class="section-light">
+        <div class="container">
+            <div class="two-column">
+                <div>
+                    <h1><span class="purple-text">Intelligent</span> Healing</h1>
+                    <div class="lead">UK's Leading Holistic Health Adviser</div>
+                    <p style="font-size: 22px; font-style: italic; color: #6E6E73; margin: 24px 0;">
+                        "If you listen to your body when it whispers, you won't have to hear it scream."
+                    </p>
+                    <div class="btn-group">
+                        <a href="#" class="btn-primary">💜 COMMENT RESET — Work With Me</a>
+                        <a href="#" class="btn-secondary">✨ COMMENT GUIDE — Free Resource</a>
+                    </div>
+                </div>
+                <div class="image-placeholder">
+                    <!-- Replace with actual image -->
+                    <div style="position: relative; z-index: 1; text-align: center;">
+                        <div style="font-size: 24px;">🌸</div>
+                        <div>Healing begins here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 2: Marc's Story -->
+    <section class="section-warm">
+        <div class="container">
+            <h2><span class="gold-text">"Shocking. Phenomenal."</span><br>— Marc's Nurse</h2>
+            <div class="two-column">
+                <div>
+                    <p style="font-size: 20px; margin-bottom: 24px;">My husband Marc reversed Type 2 diabetes and hypertension in <strong>14 days</strong>. No medication. 100% plant based.</p>
+                    <div style="background: white; border-left: 6px solid #4B0082; padding: 24px; border-radius: 12px; margin: 24px 0;">
+                        <p>Marc was diagnosed with blood sugar <strong>16.8 mmol/L</strong> and hypertensive crisis. Two years of hidden chronic pain in his hands. Through my targeted two-phase protocol, his blood sugar dropped to <strong>4.2 mmol/L</strong> in 14 days. His blood pressure approached normal. The chronic pain resolved completely.</p>
+                    </div>
+                    <div class="gold-quote">
+                        "His nurse called it shocking and phenomenal. This is what intelligent healing looks like."
+                    </div>
+                </div>
+                <div class="result-display">
+                    <div class="big-number"><span class="strike">16.8</span> → 4.2</div>
+                    <div style="font-size: 14px; color: #6E6E73; margin-top: 8px;">mmol/L in 14 days</div>
+                    <div style="margin-top: 24px;">
+                        <span style="color: #D4AF37;">✦</span> No medication
+                        <span style="color: #D4AF37; margin-left: 16px;">✦</span> 100% plant based
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 3: The Dragon + Tending To Life -->
+    <section class="section-light">
+        <div class="container">
+            <h2>The Dragon. <span class="purple-text">Tending To Life.</span></h2>
+            <div class="two-column">
+                <div>
+                    <p style="font-size: 18px; margin-bottom: 20px;">The dragon represents every deceptive habit, behaviour and thing we use to medicate our pain — preventing us from living to our highest potential in freedom, humility and love.</p>
+                    <div class="small-image" style="height: 200px;"></div>
+                </div>
+                <div>
+                    <div class="gold-quote" style="font-size: 24px;">
+                        "What the dragon steals: freedom, humility, love"
+                    </div>
+                    <p style="margin-top: 24px;">Marc now sees the beauty in everything that tends to life. This is not a protocol. This is a way of being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 4: Product Ladder -->
+    <section class="section-warm">
+        <div class="container">
+            <h2>Ways to work with <span class="gold-text">Janice</span></h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="price-purple">FREE</div>
+                    <h3>5 Warning Signs Your Body Is Screaming</h3>
+                    <p>And what to do before it's too late</p>
+                    <a href="#" class="btn-secondary" style="display: inline-block; margin-top: 20px;">✨ GUIDE</a>
+                </div>
+                <div class="card">
+                    <div class="price-gold">£27</div>
+                    <h3>The Intelligent Healing Metabolic Reset</h3>
+                    <p>How I reversed my husband's diabetes in 14 days</p>
+                    <a href="#" class="btn-primary" style="display: inline-block; margin-top: 20px;">💜 RESET</a>
+                </div>
+                <div class="card">
+                    <div class="price-purple">£350</div>
+                    <h3>1:1 Naturopathic Consultation</h3>
+                    <p>Root cause. Precision. Tending.</p>
+                    <a href="#" class="btn-primary" style="display: inline-block; margin-top: 20px;">💜 RESET</a>
+                </div>
+                <div class="card" style="background-color: #4B0082; color: white;">
+                    <div class="price-gold" style="color: #D4AF37;">£797</div>
+                    <h3 style="color: white;">Group Metabolic Reset (6 weeks)</h3>
+                    <p style="color: #E0D0F0;">Transform with community</p>
+                    <a href="#" class="btn-secondary" style="border-color: white; color: white; margin-top: 20px;">💜 RESET</a>
+                </div>
+                <div class="card">
+                    <div class="price-gold">£1,500</div>
+                    <h3>Premium 1:1 Metabolic Reset (6 weeks)</h3>
+                    <p>Full support. Deep tending.</p>
+                    <a href="#" class="btn-primary" style="display: inline-block; margin-top: 20px;">💜 RESET</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 5: Two Phase Protocol -->
+    <section class="section-light">
+        <div class="container">
+            <h2>Two phases. <span class="gold-text">No guesswork.</span> No medication.</h2>
+            <div class="two-column">
+                <div class="card" style="border-top: 4px solid #4B0082;">
+                    <h3>Phase 1 — 14 days</h3>
+                    <p><strong>Complete carbohydrate removal. 100% plant based.</strong></p>
+                    <ul class="check-list" style="margin-top: 16px;">
+                        <li>Non-starchy vegetables, leafy greens</li>
+                        <li>Avocado, walnuts, nuts, seeds</li>
+                        <li>Tofu, tempeh</li>
+                        <li>Extra virgin olive oil, coconut oil</li>
+                        <li>Herbs as medicine (turmeric — no black pepper)</li>
+                        <li>Celtic sea salt or Himalayan pink salt only</li>
+                        <li>Herbal teas, 2.5L water daily</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 4px solid #D4AF37;">
+                    <h3>Phase 2 — Reintroduction</h3>
+                    <p><strong>Careful reintroduction after rest and repair</strong></p>
+                    <ul class="check-list" style="margin-top: 16px;">
+                        <li>Legumes</li>
+                        <li>Beetroot</li>
+                        <li>Cashews</li>
+                    </ul>
+                    <div class="gold-text" style="margin-top: 24px; font-style: italic;">The body heals when you stop injuring it first.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 6: Five Principles -->
+    <section class="section-warm">
+        <div class="container">
+            <h2>The Intelligent Healing Principles</h2>
+            <div class="card-grid">
+                <div class="card"><div class="small-image" style="height: 80px; margin-bottom: 16px;"></div><h3>Remove inflammatory drivers</h3><p>Stop what harms before adding what heals.</p></div>
+                <div class="card"><div class="small-image" style="height: 80px; margin-bottom: 16px;"></div><h3>Nourish with intention</h3><p>100% plant based. No refined salt. No black pepper.</p></div>
+                <div class="card"><div class="small-image" style="height: 80px; margin-bottom: 16px;"></div><h3>Support the whole system</h3><p>Gut, liver, adrenals, cardiovascular, nervous system.</p></div>
+                <div class="card"><div class="small-image" style="height: 80px; margin-bottom: 16px;"></div><h3>Track everything</h3><p>Blood sugar, blood pressure, energy, sleep, symptoms.</p></div>
+                <div class="card"><div class="small-image" style="height: 80px; margin-bottom: 16px;"></div><h3>Address the mind</h3><p>Healing is biochemical and psychological.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 7: Social Proof -->
+    <section class="section-light">
+        <div class="container">
+            <h2>Client <span class="gold-text">results</span></h2>
+            <div class="card-grid">
+                <div class="testimonial-card"><div class="quote-mark">"</div><p>Sandy (US): high blood pressure and cholesterol — group programme founding member. Results already shifting.</p><div style="color: #4B0082; margin-top: 16px;">— Sandy, US</div></div>
+                <div class="testimonial-card"><div class="quote-mark">"</div><p>Carl (US): full 1:1 programme. Committed to deep healing after years of conventional failure.</p><div style="color: #4B0082; margin-top: 16px;">— Carl, US</div></div>
+                <div class="testimonial-card"><div class="quote-mark">"</div><p>Former £10K client returning for hormone work. Trust built over years of results.</p><div style="color: #4B0082; margin-top: 16px;">— Long-term client</div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 8: Who This Is For (Purple Section) -->
+    <section class="section-purple">
+        <div class="container">
+            <h2>For high performing professional women, age 40-70</h2>
+            <div class="card-grid" style="margin-top: 48px;">
+                <div class="card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                    <div style="font-size: 40px;">✓</div>
+                    <h3 style="color: white;">It's not your age. It's depletion.</h3>
+                </div>
+                <div class="card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                    <div style="font-size: 40px;">✓</div>
+                    <h3 style="color: white;">Controlled is not the same as healed.</h3>
+                </div>
+                <div class="card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                    <div style="font-size: 40px;">✓</div>
+                    <h3 style="color: white;">Medication is not permission to stay disconnected.</h3>
+                </div>
+            </div>
+            <div style="height: 2px; background: #D4AF37; width: 100px; margin: 48px auto 0;"></div>
+        </div>
+    </section>
+
+    <div class="gradient-divider"></div>
+
+    <!-- Section 9: Final CTA -->
+    <section class="section-light">
+        <div class="container" style="text-align: center;">
+            <h2>Ready to <span class="purple-text">listen</span> before your body screams?</h2>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="#" class="btn-primary">💜 COMMENT RESET — Work With Me</a>
+                <a href="#" class="btn-secondary">✨ COMMENT GUIDE — Free Resource</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <div style="font-weight: 600; margin-bottom: 16px;">Intelligent Healing</div>
+                <div>Janice Naiken, Naturopath</div>
+                <div>UK's Leading Holistic Health Adviser</div>
+                <div style="margin-top: 16px; font-style: italic; color: #D4AF37;">"If you listen to your body when it whispers, you won't have to hear it scream."</div>
+            </div>
+            <div>
+                <div class="social-icons">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🔗</a>
+                </div>
+                <div style="margin-top: 24px; font-size: 14px;">
+                    <div>#IntelligentHealing</div>
+                    <div>#TendingToLife</div>
+                    <div>#NaturopathUK</div>
+                </div>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #333; margin-top: 48px; padding-top: 32px; font-size: 13px; color: #888; text-align: center;">
+            <p>No refined salt. No black pepper. No animal products. Non-negotiable.</p>
+            <p style="margin-top: 16px;">© 2026 Intelligent Healing. For educational purposes. Not medical advice. No medication changes without physician supervision.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
